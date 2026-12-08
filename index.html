@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Website Development – Project Showcase & Quotation</title>
+  <meta name="description"
+    content="Official project showcase and commercial quotation for Trading Business Website — Static Website Development." />
+
+  <!-- =========================================================================
+       EDITABLE PROJECT & CLIENT CONFIGURATION
+       Update the constants below before sharing with your client.
+       ========================================================================= -->
+  <script>
+    const PROJECT_CONFIG = {
+      // Replace with your client's actual deployed website URL
+      LIVE_WEBSITE_URL: "https://YOUR-ORIGINAL-WEBSITE-LINK.com",
+
+      // Editable deployment / hosting provider label
+      DEPLOYMENT_PROVIDER: "Vercel / Hosting Server",
+
+      // Editable project metadata
+      PROJECT_NAME: "Trading Business Website",
+      PROJECT_CATEGORY: "Static Website",
+      PROJECT_STATUS: "Completed — Ready for Client Review",
+      COPYRIGHT_YEAR: "2026",
+
+      // Filename suggested when saving quotation as PDF via browser print dialog
+      PDF_DOCUMENT_TITLE: "Trading-Website-Development-Quotation"
+    };
+  </script>
+
+  <!-- Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            obsidian: {
+              950: '#060A12',
+              900: '#0A101D',
+              850: '#0F172A',
+              800: '#131C31'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #060A12;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle institutional grid backdrop */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Refined glass card styling */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(10, 16, 29, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 24px 60px -24px rgba(16, 185, 129, 0.18);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .glass-card-hover:hover {
+        transform: none;
+      }
+    }
+
+    /* Print-only formal header (hidden on screen) */
+    .print-only-header {
+      display: none;
+    }
+
+    /* =========================================================================
+       PRINT & SAVE-AS-PDF STYLESHEET
+       Produces a clean white-paper formal commercial quotation document.
+       ========================================================================= */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 15mm;
+      }
+
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+      }
+
+      .no-print,
+      header,
+      #mobile-menu,
+      #back-to-top,
+      #hero-preview-section,
+      #features,
+      #tech-stack,
+      .bg-ambient-glow,
+      footer {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #059669 !important;
+        padding-bottom: 12px !important;
+        margin-bottom: 18px !important;
+      }
+
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      section {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      section div,
+      section li,
+      section tr,
+      section span {
+        background-color: transparent !important;
+        background-image: none !important;
+        border-color: #CBD5E1 !important;
+      }
+
+      .glass-card,
+      .print-surface {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        border-radius: 8px !important;
+        padding: 14px !important;
+      }
+
+      .print-accent-surface {
+        background: #ECFDF5 !important;
+        border: 1px solid #10B981 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-warn-surface {
+        background: #FFFBEB !important;
+        border: 1px solid #F59E0B !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      span,
+      td,
+      th,
+      li,
+      div,
+      a {
+        color: #0F172A !important;
+      }
+
+      .text-emerald-400,
+      .text-emerald-300,
+      .print-emerald {
+        color: #047857 !important;
+      }
+
+      .text-amber-300,
+      .text-amber-400,
+      .print-amber {
+        color: #B45309 !important;
+      }
+
+      .text-slate-400,
+      .text-slate-300 {
+        color: #475569 !important;
+      }
+
+      table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid #E2E8F0 !important;
+        padding: 8px 10px !important;
+      }
+
+      .print-grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+      }
+
+      .print-grid-4 {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-grid-pattern antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient radial lighting (screen only) -->
+  <div class="bg-ambient-glow pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div
+      class="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[130px]">
+    </div>
+    <div class="absolute top-1/3 -right-32 h-[420px] w-[420px] rounded-full bg-sky-500/8 blur-[120px]"></div>
+    <div class="absolute bottom-0 -left-32 h-[380px] w-[380px] rounded-full bg-emerald-600/8 blur-[120px]"></div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================= -->
+  <header class="no-print sticky top-0 z-50 border-b border-slate-800/80 bg-obsidian-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand / Presentation Title -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div
+          class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 transition group-hover:border-emerald-400/60 group-hover:bg-emerald-500/15">
+          <i data-lucide="candlestick-chart" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <span class="block text-sm font-semibold tracking-tight text-white">Project Showcase</span>
+          <span class="block text-[11px] font-medium text-slate-400">Trading Website Development</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-7 md:flex">
+        <a href="#overview" class="text-sm font-medium text-slate-300 transition hover:text-emerald-400">Overview</a>
+        <a href="#features" class="text-sm font-medium text-slate-300 transition hover:text-emerald-400">Features</a>
+        <a href="#tech-stack" class="text-sm font-medium text-slate-300 transition hover:text-emerald-400">Tech
+          Stack</a>
+        <a href="#quotation" class="text-sm font-medium text-slate-300 transition hover:text-emerald-400">Quotation</a>
+        <a href="#terms" class="text-sm font-medium text-slate-300 transition hover:text-emerald-400">Terms</a>
+        <a href="#summary" class="text-sm font-medium text-slate-300 transition hover:text-emerald-400">Summary</a>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="#quotation"
+          class="rounded-lg border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-slate-600 hover:bg-slate-800">
+          Quotation
+        </a>
+        <a data-live-url href="https://YOUR-ORIGINAL-WEBSITE-LINK.com" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">
+          <span>View Live Website</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+        class="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 p-2 text-slate-300 transition hover:border-slate-700 hover:text-white md:hidden">
+        <i id="menu-icon-open" data-lucide="menu" class="h-5 w-5"></i>
+        <i id="menu-icon-close" data-lucide="x" class="hidden h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800/80 bg-obsidian-950/95 px-4 pb-5 pt-3 md:hidden">
+      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
+        <a href="#overview"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Project
+          Overview</a>
+        <a href="#features"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Website
+          Features</a>
+        <a href="#tech-stack"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Technology
+          Stack</a>
+        <a href="#quotation"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Website
+          Development Quotation</a>
+        <a href="#hosting"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Hosting
+          & Maintenance</a>
+        <a href="#terms"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Terms
+          & Conditions</a>
+        <a href="#summary"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Project
+          Summary</a>
+      </nav>
+      <div class="mt-4 flex flex-col gap-2.5 border-t border-slate-800 pt-4">
+        <a data-live-url href="https://YOUR-ORIGINAL-WEBSITE-LINK.com" target="_blank" rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400">
+          <span>View Live Website</span>
+          <i data-lucide="external-link" class="h-4 w-4"></i>
+        </a>
+        <button type="button" onclick="downloadQuotationPDF()"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800">
+          <i data-lucide="file-down" class="h-4 w-4 text-emerald-400"></i>
+          <span>Download Quotation as PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Formal Print-Only Document Header -->
+    <div class="print-only-header">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest print-emerald">Official Project Showcase &
+            Commercial Quotation</p>
+          <h1 class="mt-1 text-xl font-bold">Trading Website Development – Project Showcase</h1>
+          <p class="mt-0.5 text-xs text-slate-400">A Professional Digital Presence Designed for Your Trading Business.
+          </p>
+        </div>
+        <div class="text-right text-xs">
+          <p class="font-semibold">Category: Static Website</p>
+          <p class="text-slate-400">Live URL: <span data-live-url-text>https://YOUR-ORIGINAL-WEBSITE-LINK.com</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         HERO SECTION (Screen Presentation)
+         ========================================================================= -->
+    <section id="hero-preview-section" class="relative pb-16 pt-12 sm:pb-24 sm:pt-20">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+
+        <!-- Left Column: Copy & Primary CTAs -->
+        <div class="lg:col-span-6">
+          <!-- Status & Category Badges -->
+          <div class="mb-6 flex flex-wrap items-center gap-2.5">
+            <span
+              class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+              <span class="relative flex h-2 w-2">
+                <span
+                  class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              </span>
+              <span data-project-status>Completed — Ready for Client Review</span>
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3.5 py-1.5 text-xs font-medium text-slate-300">
+              <i data-lucide="layers" class="h-3.5 w-3.5 text-emerald-400"></i>
+              <span>Category: <strong class="font-semibold text-white" data-project-category>Static
+                  Website</strong></span>
+            </span>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+            Trading Website Development – <span
+              class="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 bg-clip-text text-transparent">Project
+              Showcase</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            A Professional Digital Presence Designed for Your Trading Business.
+          </p>
+
+          <!-- Key Scope Highlight Strip -->
+          <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 px-3.5 py-3">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Architecture</p>
+              <p class="mt-1 text-sm font-semibold text-white">Frontend Static</p>
+            </div>
+            <div class="rounded-xl border border-slate-800/90 bg-slate-900/50 px-3.5 py-3">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">One-Time Cost</p>
+              <p class="mt-1 font-mono text-sm font-bold text-emerald-400 tabular-nums">₹20,000</p>
+            </div>
+            <div class="col-span-2 rounded-xl border border-slate-800/90 bg-slate-900/50 px-3.5 py-3 sm:col-span-1">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">First Year Hosting</p>
+              <p class="mt-1 text-sm font-bold text-emerald-400">FREE</p>
+            </div>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a data-live-url href="https://YOUR-ORIGINAL-WEBSITE-LINK.com" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-xl shadow-emerald-500/20 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-obsidian-950">
+              <i data-lucide="globe" class="h-4 w-4"></i>
+              <span>View Live Website</span>
+              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#quotation"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/90 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-emerald-500/40 hover:bg-slate-800/90">
+              <i data-lucide="file-text" class="h-4 w-4 text-emerald-400"></i>
+              <span>View Project Quotation</span>
+            </a>
+          </div>
+
+          <!-- Editable Live URL Reference Pill -->
+          <div
+            class="mt-5 inline-flex max-w-full items-center gap-2 rounded-lg border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-xs text-slate-400">
+            <i data-lucide="link-2" class="h-3.5 w-3.5 shrink-0 text-emerald-400"></i>
+            <span class="truncate font-mono" data-live-url-text>https://YOUR-ORIGINAL-WEBSITE-LINK.com</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Premium Visual Preview of a Trading Dashboard (UI Architecture Showcase — No Fake Stats) -->
+        <div class="lg:col-span-6">
+          <div class="glass-card relative overflow-hidden rounded-2xl p-1.5">
+            <!-- Outer Glow Border -->
+            <div class="rounded-[14px] border border-slate-800/90 bg-obsidian-950/95 p-4 sm:p-5">
+
+              <!-- Browser Chrome Bar -->
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <div
+                  class="mx-3 flex max-w-[240px] flex-1 items-center justify-center gap-1.5 rounded-md border border-slate-800 bg-slate-900/90 px-2.5 py-1 text-[11px] font-mono text-slate-400 sm:max-w-xs">
+                  <i data-lucide="lock" class="h-3 w-3 shrink-0 text-emerald-400"></i>
+                  <span class="truncate" data-live-url-text>https://YOUR-ORIGINAL-WEBSITE-LINK.com</span>
+                </div>
+                <span
+                  class="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">Static
+                  UI</span>
+              </div>
+
+              <!-- Trading Dashboard Visual Interface Preview -->
+              <div class="mt-4 space-y-4">
+                <!-- Preview Top Header -->
+                <div
+                  class="flex items-center justify-between rounded-xl border border-slate-800/80 bg-slate-900/60 px-4 py-3">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                      <i data-lucide="activity" class="h-4 w-4"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-white">Trading Interface Preview</p>
+                      <p class="text-[11px] text-slate-400">Custom Frontend Visual Architecture</p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
+                    Responsive Layout
+                  </span>
+                </div>
+
+                <!-- Structural Chart & Watchlist UI Preview Grid -->
+                <div class="grid gap-3 sm:grid-cols-12">
+                  <!-- Stylized Candlestick Canvas Motif (Purely visual UI preview, no fabricated prices or claims) -->
+                  <div class="rounded-xl border border-slate-800/80 bg-slate-900/40 p-4 sm:col-span-8">
+                    <div class="mb-3 flex items-center justify-between">
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Market Visual
+                        Section</span>
+                      <div class="flex gap-1.5">
+                        <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">UI</span>
+                        <span
+                          class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">Chart
+                          Motif</span>
+                      </div>
+                    </div>
+
+                    <!-- Clean Vector Candlestick & Trend Illustration -->
+                    <div
+                      class="relative flex h-36 items-end justify-between gap-2 rounded-lg border border-slate-800/70 bg-obsidian-950/80 px-4 pb-4 pt-6">
+                      <!-- Subtle horizontal reference lines -->
+                      <div
+                        class="pointer-events-none absolute inset-x-4 top-6 border-b border-dashed border-slate-800/80">
+                      </div>
+                      <div
+                        class="pointer-events-none absolute inset-x-4 top-1/2 border-b border-dashed border-slate-800/80">
+                      </div>
+                      <div
+                        class="pointer-events-none absolute inset-x-4 bottom-8 border-b border-dashed border-slate-800/80">
+                      </div>
+
+                      <!-- Decorative Candlestick Bars (No fake numeric labels) -->
+                      <div class="relative z-10 flex w-full items-end justify-around gap-1.5">
+                        <div class="flex flex-col items-center">
+                          <div class="h-3 w-0.5 bg-slate-600"></div>
+                          <div class="h-10 w-2.5 rounded-sm bg-slate-700"></div>
+                          <div class="h-2 w-0.5 bg-slate-600"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                          <div class="h-2 w-0.5 bg-emerald-500/60"></div>
+                          <div class="h-14 w-2.5 rounded-sm bg-emerald-500/80"></div>
+                          <div class="h-3 w-0.5 bg-emerald-500/60"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                          <div class="h-4 w-0.5 bg-slate-600"></div>
+                          <div class="h-9 w-2.5 rounded-sm bg-slate-700"></div>
+                          <div class="h-2 w-0.5 bg-slate-600"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                          <div class="h-2 w-0.5 bg-emerald-500/60"></div>
+                          <div class="h-16 w-2.5 rounded-sm bg-emerald-500/85"></div>
+                          <div class="h-2 w-0.5 bg-emerald-500/60"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                          <div class="h-3 w-0.5 bg-emerald-400/70"></div>
+                          <div class="h-20 w-2.5 rounded-sm bg-emerald-400"></div>
+                          <div class="h-2 w-0.5 bg-emerald-400/70"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                          <div class="h-3 w-0.5 bg-slate-600"></div>
+                          <div class="h-12 w-2.5 rounded-sm bg-slate-700"></div>
+                          <div class="h-3 w-0.5 bg-slate-600"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                          <div class="h-2 w-0.5 bg-emerald-500/60"></div>
+                          <div class="h-24 w-2.5 rounded-sm bg-gradient-to-t from-emerald-600 to-emerald-400"></div>
+                          <div class="h-2 w-0.5 bg-emerald-500/60"></div>
+                        </div>
+                        <div class="flex flex-col items-center">
+                          <div class="h-3 w-0.5 bg-emerald-400/70"></div>
+                          <div class="h-20 w-2.5 rounded-sm bg-emerald-500/90"></div>
+                          <div class="h-4 w-0.5 bg-emerald-400/70"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Side Modules Preview -->
+                  <div class="flex flex-col justify-between gap-2.5 sm:col-span-4">
+                    <div class="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3">
+                      <div class="flex items-center gap-2">
+                        <i data-lucide="layout-grid" class="h-3.5 w-3.5 text-emerald-400"></i>
+                        <span class="text-[11px] font-semibold text-white">UI Blocks</span>
+                      </div>
+                      <div class="mt-2.5 space-y-1.5">
+                        <div class="h-2 w-full rounded-full bg-slate-800"></div>
+                        <div class="h-2 w-4/5 rounded-full bg-emerald-500/35"></div>
+                        <div class="h-2 w-3/5 rounded-full bg-slate-800"></div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-800/80 bg-slate-900/40 p-3">
+                      <div class="flex items-center gap-2">
+                        <i data-lucide="smartphone" class="h-3.5 w-3.5 text-emerald-400"></i>
+                        <span class="text-[11px] font-semibold text-white">Multi-Device</span>
+                      </div>
+                      <p class="mt-1.5 text-[11px] leading-snug text-slate-400">Desktop, Tablet & Mobile Breakpoints</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preview Footer Action Strip -->
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-2.5">
+                  <div class="flex items-center gap-2 text-xs text-slate-300">
+                    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+                    <span>Static Frontend Build Ready</span>
+                  </div>
+                  <a data-live-url href="https://YOUR-ORIGINAL-WEBSITE-LINK.com" target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 transition hover:text-emerald-300">
+                    <span>Open Live Build</span>
+                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 1: PROJECT OVERVIEW
+         ========================================================================= -->
+    <section id="overview" class="reveal border-t border-slate-800/70 py-14 sm:py-20">
+      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">01 / Project Information</span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Project Overview</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+            Complete technical and architectural specifications defining the delivered static web application.
+          </p>
+        </div>
+        <span
+          class="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3.5 py-2 text-xs font-medium text-slate-300">
+          <i data-lucide="code-2" class="h-4 w-4 text-emerald-400"></i>
+          Frontend Static Architecture
+        </span>
+      </div>
+
+      <div class="print-grid-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Project Name</span>
+            <i data-lucide="briefcase" class="h-4 w-4 text-emerald-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-white" data-project-name>Trading Business Website</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Project Type</span>
+            <i data-lucide="file-code" class="h-4 w-4 text-emerald-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-white">Static Website</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Development Type</span>
+            <i data-lucide="sparkles" class="h-4 w-4 text-emerald-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-white">Custom Website Development</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Frontend Technology</span>
+            <i data-lucide="atom" class="h-4 w-4 text-emerald-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-white">React JS</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Styling</span>
+            <i data-lucide="palette" class="h-4 w-4 text-emerald-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-white">Tailwind CSS</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Website Architecture</span>
+            <i data-lucide="network" class="h-4 w-4 text-emerald-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-white">Frontend Static Website</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Backend</span>
+            <i data-lucide="server-off" class="h-4 w-4 text-slate-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-slate-300">Not Included</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-400">Database</span>
+            <i data-lucide="database" class="h-4 w-4 text-slate-400"></i>
+          </div>
+          <p class="mt-3 text-base font-semibold text-slate-300">Not Included</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: WEBSITE FEATURES (Screen Only)
+         ========================================================================= -->
+    <section id="features" class="reveal border-t border-slate-800/70 py-14 sm:py-20">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">02 / Deliverables & Craft</span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Website Features</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Purpose-built static frontend capabilities engineered for credibility, clarity, and cross-device performance.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="sparkles" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Modern and premium UI/UX</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Clean visual hierarchy and refined typography
+            tailored for financial-grade presentation.</p>
+        </article>
+
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="monitor-smartphone" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Responsive website design</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Fluid layout structure adapting cleanly across
+            mobile, tablet, and desktop screens.</p>
+        </article>
+
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="candlestick-chart" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Trading-inspired visual elements</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Cohesive dark-slate palette and market-inspired
+            visual motifs suited to your domain.</p>
+        </article>
+
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="layout-template" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Professional landing page</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Structured sections designed to introduce your
+            trading business with authority.</p>
+        </article>
+
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="gauge" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Optimized frontend code</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Lightweight static assets and structured components
+            for fast initial page loads.</p>
+        </article>
+
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="tablet-smartphone" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Cross-device compatibility</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Consistent rendering across modern browsers and
+            varying screen resolutions.</p>
+        </article>
+
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="compass" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Smooth navigation</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Intuitive section flow and responsive menu
+            transitions for effortless browsing.</p>
+        </article>
+
+        <article class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="building-2" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Professional business presentation</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-400">Polished digital presence crafted to establish
+            immediate visitor confidence.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: TECHNOLOGY STACK (Screen Only)
+         ========================================================================= -->
+    <section id="tech-stack" class="reveal border-t border-slate-800/70 py-14 sm:py-20">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">03 / Engineering Foundation</span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Technology Stack</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Modern frontend tooling and deployment infrastructure powering the Trading Business Website.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-500/25 bg-sky-500/10 text-sky-400">
+            <i data-lucide="atom" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-bold text-white">React JS</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">Frontend Development</p>
+          <p class="mt-2 text-sm text-slate-400">Component-based UI engineering for clean structure and maintainability.
+          </p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-teal-500/25 bg-teal-500/10 text-teal-400">
+            <i data-lucide="wind" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-bold text-white">Tailwind CSS</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">UI Styling</p>
+          <p class="mt-2 text-sm text-slate-400">Utility-first design system ensuring responsive precision and
+            consistent polish.</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/25 bg-orange-500/10 text-orange-400">
+            <i data-lucide="code" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-bold text-white">HTML5</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">Web Structure</p>
+          <p class="mt-2 text-sm text-slate-400">Semantic document markup supporting accessibility and clean SEO
+            structure.</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-6">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-400">
+            <i data-lucide="braces" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-bold text-white">JavaScript</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">Interactive Elements</p>
+          <p class="mt-2 text-sm text-slate-400">Client-side interactivity, navigation behavior, and smooth UI
+            transitions.</p>
+        </div>
+
+        <div class="glass-card glass-card-hover rounded-2xl p-6 sm:col-span-2 lg:col-span-1">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+            <i data-lucide="cloud" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-4 text-base font-bold text-white" data-deployment-provider>Vercel / Hosting Server</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">Deployment</p>
+          <p class="mt-2 text-sm text-slate-400">Static hosting environment configured for fast, reliable global
+            delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: PROFESSIONAL QUOTATION SECTION
+         ========================================================================= -->
+    <section id="quotation" class="reveal border-t border-slate-800/70 py-14 sm:py-20">
+      <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">04 / Commercial Proposal</span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Website Development Quotation</h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+            Transparent one-time development pricing covering the agreed static website scope.
+          </p>
+        </div>
+
+        <!-- Quotation PDF Action -->
+        <div class="no-print flex flex-wrap items-center gap-3">
+          <button type="button" onclick="downloadQuotationPDF()"
+            class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:text-sm">
+            <i data-lucide="file-down" class="h-4 w-4"></i>
+            <span>Download Quotation as PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Formal Quotation Card -->
+      <div class="glass-card overflow-hidden rounded-2xl">
+        <!-- Card Banner -->
+        <div
+          class="flex flex-col justify-between gap-4 border-b border-slate-800/90 bg-slate-900/50 px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Official Project Quotation</p>
+            <h3 class="mt-1 text-lg font-bold text-white sm:text-xl">Website Development Quotation</h3>
+          </div>
+          <div
+            class="print-accent-surface rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-3 text-left sm:text-right">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Total Project
+              Cost</span>
+            <span
+              class="mt-0.5 block font-mono text-2xl font-extrabold text-white tabular-nums sm:text-3xl print-emerald">₹20,000</span>
+          </div>
+        </div>
+
+        <!-- Quotation Line Items Table -->
+        <div class="px-6 py-6 sm:px-8">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="border-b border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <th scope="col" class="pb-3.5 pr-4">Description</th>
+                  <th scope="col" class="pb-3.5 text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-sm sm:text-base">
+                <tr>
+                  <td class="py-5 pr-4 font-medium text-slate-200">
+                    Static Website Design &amp; Development
+                    <span class="mt-1 block text-xs font-normal text-slate-400">
+                      Custom static frontend design and development for Trading Business Website
+                    </span>
+                  </td>
+                  <td class="py-5 text-right font-mono font-semibold text-white tabular-nums">₹20,000</td>
+                </tr>
+                <tr class="bg-emerald-500/[0.04]">
+                  <td class="py-5 pl-3 pr-4 font-bold text-white">Total Project Development Cost</td>
+                  <td
+                    class="py-5 pr-3 text-right font-mono text-lg font-extrabold text-emerald-400 tabular-nums sm:text-xl print-emerald">
+                    ₹20,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Commercial Clarification Notes -->
+          <div class="mt-6 grid gap-3 border-t border-slate-800/80 pt-6 sm:grid-cols-3">
+            <div class="flex items-start gap-2.5 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3.5">
+              <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+              <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">One-time website development charges.</p>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3.5">
+              <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+              <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">This amount covers the agreed static website
+                development scope.</p>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-xl border border-slate-800/80 bg-slate-900/40 p-3.5">
+              <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+              <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">No recurring monthly development fee is
+                included.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5 & 6: SERVER HOSTING DETAILS & MAINTENANCE POLICY
+         ========================================================================= -->
+    <section id="hosting" class="reveal border-t border-slate-800/70 py-14 sm:py-20">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">05 / Infrastructure &amp;
+          Support</span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Server Hosting &amp; Maintenance
+          Policy</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Clear separation between included first-year hosting and post-delivery maintenance terms.
+        </p>
+      </div>
+
+      <div class="print-grid-2 grid gap-6 lg:grid-cols-2">
+        <!-- Server Hosting Details Card -->
+        <article class="glass-card print-accent-surface rounded-2xl p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
+                <i data-lucide="server" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Server Hosting Details</p>
+                <h3 class="mt-0.5 text-lg font-bold text-white sm:text-xl">
+                  First Year Hosting: <span class="text-emerald-400 print-emerald">FREE</span>
+                </h3>
+              </div>
+            </div>
+            <span
+              class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">Year
+              1 Free</span>
+          </div>
+
+          <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+              <span>Server hosting is provided free of cost for the first year.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="calendar-clock" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+              <span>After completion of the first year, hosting renewal will be chargeable.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+              <span>Renewal charges will depend on the hosting plan and provider at the time of renewal.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="receipt" class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"></i>
+              <span>Hosting renewal is not included in the ₹20,000 development charges.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Maintenance & Support Policy Card -->
+        <article id="maintenance" class="glass-card print-warn-surface rounded-2xl p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/15 text-amber-400">
+                <i data-lucide="wrench" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Maintenance &amp; Support
+                  Policy</p>
+                <h3 class="mt-0.5 text-lg font-bold text-white sm:text-xl">
+                  Ongoing Maintenance: <span class="text-amber-300 print-amber">NOT INCLUDED</span>
+                </h3>
+              </div>
+            </div>
+            <span
+              class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-300">On-Demand
+              Only</span>
+          </div>
+
+          <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <i data-lucide="x-circle" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400"></i>
+              <span>No monthly maintenance plan has been purchased.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="x-circle" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400"></i>
+              <span>No regular ongoing maintenance service is included.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="file-plus-2" class="mt-0.5 h-4 w-4 shrink-0 text-amber-400"></i>
+              <span>Future updates, content changes, bug fixes outside the agreed scope, or additional features will be
+                charged separately based on the work required.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 7: PROJECT TERMS & CONDITIONS
+         ========================================================================= -->
+    <section id="terms" class="reveal border-t border-slate-800/70 py-14 sm:py-20">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">06 / Agreement Scope</span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Project Terms &amp; Conditions</h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+          Standard commercial terms governing scope, hosting, and post-delivery modifications.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8">
+        <ol class="grid gap-3.5 sm:grid-cols-2">
+          <li class="flex items-start gap-3.5 rounded-xl border border-slate-800/80 bg-slate-900/45 p-4">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">1</span>
+            <span class="pt-0.5 text-sm leading-relaxed text-slate-200">The website is developed as a static
+              website.</span>
+          </li>
+          <li class="flex items-start gap-3.5 rounded-xl border border-slate-800/80 bg-slate-900/45 p-4">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">2</span>
+            <span class="pt-0.5 text-sm leading-relaxed text-slate-200">The agreed one-time development charge is
+              ₹20,000.</span>
+          </li>
+          <li class="flex items-start gap-3.5 rounded-xl border border-slate-800/80 bg-slate-900/45 p-4">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">3</span>
+            <span class="pt-0.5 text-sm leading-relaxed text-slate-200">First-year server hosting is provided free of
+              cost.</span>
+          </li>
+          <li class="flex items-start gap-3.5 rounded-xl border border-slate-800/80 bg-slate-900/45 p-4">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">4</span>
+            <span class="pt-0.5 text-sm leading-relaxed text-slate-200">Hosting renewal after the first year is
+              chargeable.</span>
+          </li>
+          <li class="flex items-start gap-3.5 rounded-xl border border-slate-800/80 bg-slate-900/45 p-4">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">5</span>
+            <span class="pt-0.5 text-sm leading-relaxed text-slate-200">No monthly or ongoing maintenance plan is
+              included.</span>
+          </li>
+          <li class="flex items-start gap-3.5 rounded-xl border border-slate-800/80 bg-slate-900/45 p-4">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">6</span>
+            <span class="pt-0.5 text-sm leading-relaxed text-slate-200">Any additional functionality or modifications
+              outside the agreed scope will be billed separately.</span>
+          </li>
+          <li class="flex items-start gap-3.5 rounded-xl border border-slate-800/80 bg-slate-900/45 p-4 sm:col-span-2">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-xs font-bold text-emerald-400">7</span>
+            <span class="pt-0.5 text-sm leading-relaxed text-slate-200">The project quotation covers only the agreed
+              development scope.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 8: FINAL PROJECT SUMMARY
+         ========================================================================= -->
+    <section id="summary" class="reveal border-t border-slate-800/70 py-14 sm:py-20">
+      <div class="glass-card overflow-hidden rounded-3xl border border-emerald-500/25">
+        <div class="bg-gradient-to-br from-emerald-500/10 via-slate-900/60 to-obsidian-950 p-6 sm:p-10">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">07 / Executive Snapshot</span>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Final Project Summary</h2>
+            </div>
+            <span
+              class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+              <i data-lucide="shield-check" class="h-4 w-4"></i>
+              Scope &amp; Commercials Confirmed
+            </span>
+          </div>
+
+          <div class="print-grid-4 mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl border border-slate-800 bg-obsidian-950/80 p-5">
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Website Development</p>
+              <p class="mt-2.5 font-mono text-2xl font-extrabold text-white tabular-nums print-emerald">₹20,000</p>
+            </div>
+
+            <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+              <p class="text-xs font-medium uppercase tracking-wider text-emerald-300">First Year Hosting</p>
+              <p class="mt-2.5 text-2xl font-extrabold tracking-tight text-emerald-400 print-emerald">FREE</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-obsidian-950/80 p-5">
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Hosting Renewal</p>
+              <p class="mt-2.5 text-lg font-bold tracking-tight text-white">PAID AFTER ONE YEAR</p>
+            </div>
+
+            <div class="rounded-2xl border border-amber-500/25 bg-amber-500/5 p-5">
+              <p class="text-xs font-medium uppercase tracking-wider text-amber-300">Ongoing Maintenance</p>
+              <p class="mt-2.5 text-lg font-bold tracking-tight text-amber-300 print-amber">NOT INCLUDED</p>
+            </div>
+          </div>
+
+          <!-- Summary CTAs -->
+          <div
+            class="no-print mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/80 pt-7">
+            <p class="text-sm text-slate-300">
+              Review the deployed static build or save a copy of this formal quotation.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a data-live-url href="https://YOUR-ORIGINAL-WEBSITE-LINK.com" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">
+                <i data-lucide="globe" class="h-4 w-4"></i>
+                <span>View Live Website</span>
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+              <button type="button" onclick="downloadQuotationPDF()"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:border-emerald-500/40 hover:bg-slate-800">
+                <i data-lucide="file-down" class="h-4 w-4 text-emerald-400"></i>
+                <span>Download Quotation as PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER & NAVIGATION
+       ========================================================================= -->
+  <footer class="no-print border-t border-slate-800/80 bg-obsidian-950/90">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-8 md:grid-cols-12">
+        <!-- Brand Block -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+              <i data-lucide="candlestick-chart" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Project Showcase</p>
+              <p class="text-xs text-slate-400">Trading Website Development</p>
+            </div>
+          </div>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            A Professional Digital Presence Designed for Your Trading Business.
+          </p>
+          <div class="mt-4">
+            <a data-live-url href="https://YOUR-ORIGINAL-WEBSITE-LINK.com" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 transition hover:text-emerald-300">
+              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+              <span data-live-url-text>https://YOUR-ORIGINAL-WEBSITE-LINK.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Showcase Sections</p>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+            <li><a href="#top" class="transition hover:text-emerald-400">Project Showcase</a></li>
+            <li><a href="#overview" class="transition hover:text-emerald-400">Trading Website Development</a></li>
+            <li><a href="#tech-stack" class="transition hover:text-emerald-400">Technology Stack</a></li>
+            <li><a href="#summary" class="transition hover:text-emerald-400">Quotation Summary</a></li>
+          </ul>
+        </div>
+
+        <!-- Commercial Actions -->
+        <div class="md:col-span-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Quotation Document</p>
+          <div class="mt-4 flex flex-col gap-2.5">
+            <button type="button" onclick="downloadQuotationPDF()"
+              class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/40 hover:text-white">
+              <i data-lucide="file-down" class="h-3.5 w-3.5 text-emerald-400"></i>
+              <span>Download Quotation as PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <p>Copyright © <span data-copyright-year>2026</span> Trading Website Development – Project Showcase. All rights
+          reserved.</p>
+        <p>Static Website Quotation Presentation</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BACK-TO-TOP BUTTON
+       ========================================================================= -->
+  <button id="back-to-top" type="button" aria-label="Back to top"
+    class="no-print pointer-events-none fixed bottom-6 right-6 z-40 flex h-11 w-11 translate-y-4 items-center justify-center rounded-xl border border-emerald-500/35 bg-obsidian-900/90 text-emerald-400 opacity-0 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-emerald-400 hover:bg-emerald-500 hover:text-slate-950">
+    <i data-lucide="arrow-up" class="h-5 w-5"></i>
+  </button>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT (Config Binding, Navigation, Print/PDF & Reveal)
+       ========================================================================= -->
+  <script>
+    const ORIGINAL_PAGE_TITLE = document.title;
+
+    // Populate editable constants across the DOM
+    function applyProjectConfig() {
+      const liveUrl = (PROJECT_CONFIG.LIVE_WEBSITE_URL || "").trim();
+
+      document.querySelectorAll("[data-live-url]").forEach((el) => {
+        el.setAttribute("href", liveUrl);
+      });
+
+      document.querySelectorAll("[data-live-url-text]").forEach((el) => {
+        el.textContent = liveUrl;
+      });
+
+      document.querySelectorAll("[data-deployment-provider]").forEach((el) => {
+        el.textContent = PROJECT_CONFIG.DEPLOYMENT_PROVIDER;
+      });
+
+      document.querySelectorAll("[data-project-name]").forEach((el) => {
+        el.textContent = PROJECT_CONFIG.PROJECT_NAME;
+      });
+
+      document.querySelectorAll("[data-project-category]").forEach((el) => {
+        el.textContent = PROJECT_CONFIG.PROJECT_CATEGORY;
+      });
+
+      document.querySelectorAll("[data-project-status]").forEach((el) => {
+        el.textContent = PROJECT_CONFIG.PROJECT_STATUS;
+      });
+
+      document.querySelectorAll("[data-copyright-year]").forEach((el) => {
+        el.textContent = PROJECT_CONFIG.COPYRIGHT_YEAR;
+      });
+    }
+
+      // Save as PDF helper (sets clean filename for Save as PDF)
+      function downloadQuotationPDF() {
+        document.title = PROJECT_CONFIG.PDF_DOCUMENT_TITLE || "Trading-Website-Development-Quotation";
+        window.print();
+        setTimeout(() => {
+          document.title = ORIGINAL_PAGE_TITLE;
+        }, 400);
+      }
+
+      window.addEventListener("afterprint", () => {
+        document.title = ORIGINAL_PAGE_TITLE;
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        applyProjectConfig();
+
+        // Render Lucide icons
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+
+        // Mobile navigation toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconOpen = document.getElementById("menu-icon-open");
+        const iconClose = document.getElementById("menu-icon-close");
+
+        function setMobileMenuOpen(isOpen) {
+          mobileMenu.classList.toggle("hidden", !isOpen);
+          iconOpen.classList.toggle("hidden", isOpen);
+          iconClose.classList.toggle("hidden", !isOpen);
+          mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener("click", () => {
+            const currentlyOpen = !mobileMenu.classList.contains("hidden");
+            setMobileMenuOpen(!currentlyOpen);
+          });
+
+          document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+            link.addEventListener("click", () => setMobileMenuOpen(false));
+          });
+        }
+
+        // Back-to-top button visibility & action
+        const backToTopBtn = document.getElementById("back-to-top");
+        if (backToTopBtn) {
+          const toggleBackToTop = () => {
+            const shouldShow = window.scrollY > 360;
+            backToTopBtn.classList.toggle("opacity-0", !shouldShow);
+            backToTopBtn.classList.toggle("translate-y-4", !shouldShow);
+            backToTopBtn.classList.toggle("pointer-events-none", !shouldShow);
+          };
+
+          window.addEventListener("scroll", toggleBackToTop, { passive: true });
+          toggleBackToTop();
+
+          backToTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        // Subtle scroll-reveal animations using IntersectionObserver
+        const revealEls = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+          );
+          revealEls.forEach((el) => observer.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add("is-visible"));
+        }
+      });
+  </script>
+</body>
+
+</html>
